@@ -1,4 +1,4 @@
-﻿/*
+﻿
 using API_PAW_Proyecto2_MauricioSolorzano.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -177,4 +177,3 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Data
         }
     }
 }
-*/

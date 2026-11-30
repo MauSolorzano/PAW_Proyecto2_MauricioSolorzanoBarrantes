@@ -1,15 +1,13 @@
-//using API_PAW_Proyecto2_MauricioSolorzano.Data;
-//using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using API_PAW_Proyecto2_MauricioSolorzano.Data;
 
-var builder = WebApplication.CreateBuilder(args);
-/*
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
-);*/
+);
 // Add services to the container.
 
 builder.Services.AddControllers();
