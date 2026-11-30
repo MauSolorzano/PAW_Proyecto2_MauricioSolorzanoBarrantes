@@ -53,8 +53,10 @@ builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();
-
+//Services creados
 builder.Services.AddScoped<ServicioAutenticacion>();
+builder.Services.AddScoped<ServicioUsuarios>();
+
 
 var app = builder.Build();
 
