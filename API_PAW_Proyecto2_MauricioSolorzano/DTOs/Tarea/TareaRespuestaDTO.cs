@@ -1,0 +1,27 @@
+﻿namespace API_PAW_Proyecto2_MauricioSolorzano.DTOs.Tarea
+{
+    public class TareaRespuestaDTO
+    {
+        public int Id { get; set; }
+
+        public int IdProyecto { get; set; }
+
+        public string Proyecto { get; set; } = string.Empty;
+
+        public string Titulo { get; set; } = string.Empty;
+
+        public string? Descripcion { get; set; }
+
+        public int? IdAsignado { get; set; }
+
+        public string? Asignado { get; set; }
+
+        public string Estado { get; set; } = string.Empty;
+
+        public string Prioridad { get; set; } = string.Empty;
+
+        public DateTime FechaCreacion { get; set; }
+
+        public DateTime? FechaVencimiento { get; set; }
+    }
+}

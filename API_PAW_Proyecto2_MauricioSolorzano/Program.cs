@@ -57,6 +57,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<ServicioAutenticacion>();
 builder.Services.AddScoped<ServicioUsuarios>();
 builder.Services.AddScoped<ServicioProyectos>();
+builder.Services.AddScoped<ServicioTareas>();
+
 
 var app = builder.Build();
 
