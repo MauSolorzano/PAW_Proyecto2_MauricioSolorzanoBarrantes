@@ -58,6 +58,8 @@ builder.Services.AddScoped<ServicioAutenticacion>();
 builder.Services.AddScoped<ServicioUsuarios>();
 builder.Services.AddScoped<ServicioProyectos>();
 builder.Services.AddScoped<ServicioTareas>();
+builder.Services.AddScoped<ServicioDashboard>();
+
 
 
 var app = builder.Build();
