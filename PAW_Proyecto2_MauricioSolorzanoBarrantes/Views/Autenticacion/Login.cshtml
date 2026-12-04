@@ -1,0 +1,75 @@
+﻿
+@model PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Cuenta.LoginModelo
+
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-2">Iniciar sesión</h2>
+                    <p class="text-center text-muted mb-4">
+                        Ingrese sus credenciales para continuar.
+                    </p>
+
+                    @using (Html.BeginForm("Login", "Autenticacion", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        if (!ViewData.ModelState.IsValid)
+                        {
+                            @Html.ValidationSummary(
+                                    false,
+                                    "",
+                                    new { @class = "alert alert-danger" }
+                                )
+                        }
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Email, "Correo electrónico", new { @class = "form-label" })
+
+                            @Html.TextBoxFor(m => m.Email, new
+                            {
+                                @class = "form-control",
+                                type = "email",
+                                placeholder = "Ingrese su correo"
+                            })
+
+                            @Html.ValidationMessageFor(
+                                                    m => m.Email,
+                                                    "",
+                                                    new { @class = "text-danger small" }
+                                                )
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(m => m.Contrasena, "Contraseña", new { @class = "form-label" })
+
+                            @Html.PasswordFor(m => m.Contrasena, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Ingrese su contraseña"
+                            })
+
+                            @Html.ValidationMessageFor(
+                                                    m => m.Contrasena,
+                                                    "",
+                                                    new { @class = "text-danger small" }
+                                                )
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Iniciar sesión
+                        </button>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
