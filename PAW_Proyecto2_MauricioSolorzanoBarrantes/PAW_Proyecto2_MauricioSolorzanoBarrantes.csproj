@@ -136,6 +136,7 @@
     <Compile Include="Models\Dashboard\DashboardModelo.cs" />
     <Compile Include="Models\Proyecto\ProyectoFormularioModelo.cs" />
     <Compile Include="Models\Proyecto\ProyectoModelo.cs" />
+    <Compile Include="Models\Tarea\TareaModelo.cs" />
     <Compile Include="Models\Usuarios\UsuarioModelo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Servicio\ServicioApi.cs" />
