@@ -1,0 +1,157 @@
+﻿
+@model List<PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Proyectos.ProyectoModelo>
+
+@{
+    ViewBag.Title = "Proyectos";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Proyectos</h2>
+            <p class="text-muted mb-0">
+                Consulta los proyectos registrados en el sistema.
+            </p>
+        </div>
+
+        @if (Session["Rol"] != null &&
+             Session["Rol"].ToString() == "Administrador")
+        {
+            <a href="@Url.Action("Crear", "Proyectos")"
+               class="btn btn-primary">
+                Nuevo proyecto
+            </a>
+        }
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+                    No hay proyectos registrados para mostrar.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Responsable</th>
+                                <th>Fecha de inicio</th>
+                                <th>Fecha estimada de finalización</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var proyecto in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@proyecto.Nombre</strong>
+                                        @if (!string.IsNullOrWhiteSpace(proyecto.Descripcion))
+                                        {
+                                            <br />
+                                            <small class="text-muted">
+                                                @proyecto.Descripcion
+                                            </small>
+                                        }
+                                    </td>
+
+                                    <td>@proyecto.Responsable</td>
+
+                                    <td>
+                                        @proyecto.FechaInicio.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(proyecto.FechaFinEstimada.HasValue
+                                            ? proyecto.FechaFinEstimada.Value.ToString("dd/MM/yyyy")
+                                            : "Sin definir")
+                                    </td>
+
+                                    <td>
+                                        @if (proyecto.Estado == "Activo")
+                                        {
+                                            <span class="badge bg-success">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @proyecto.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+
+
+                                    <td>
+                                        @if (Session["Rol"] != null &&
+                                             Session["Rol"].ToString() == "Administrador")
+                                        {
+                                            <div class="d-flex gap-2">
+
+                                                <a href="@Url.Action("Editar", "Proyectos", new { id = proyecto.Id })"
+                                                   class="btn btn-sm btn-warning">
+                                                    Editar
+                                                </a>
+
+                                                @if (proyecto.Estado == "Activo")
+                                                {
+                                                    using (Html.BeginForm("Cerrar", "Proyectos",
+                                                        new { id = proyecto.Id }, FormMethod.Post))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+
+                                                        <button type="submit"
+                                                                class="btn btn-sm btn-danger"
+                                                                onclick="return confirm('¿Está seguro de que desea cerrar este proyecto?');">
+                                                            Cerrar
+                                                        </button>
+                                                    }
+                                                }
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin acciones disponibles</span>
+                                        }
+                                    </td>
+
+
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

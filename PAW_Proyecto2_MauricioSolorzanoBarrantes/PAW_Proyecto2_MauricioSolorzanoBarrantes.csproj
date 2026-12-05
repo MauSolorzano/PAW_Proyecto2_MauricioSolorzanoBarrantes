@@ -126,6 +126,7 @@
     <Compile Include="Controllers\AutenticacionController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ProyectoController.cs" />
     <Compile Include="Filtros\Autorizacion.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -133,6 +134,9 @@
     <Compile Include="Models\Cuenta\LoginModelo.cs" />
     <Compile Include="Models\Cuenta\LoginRespuestaModelo.cs" />
     <Compile Include="Models\Dashboard\DashboardModelo.cs" />
+    <Compile Include="Models\Proyecto\ProyectoFormularioModelo.cs" />
+    <Compile Include="Models\Proyecto\ProyectoModelo.cs" />
+    <Compile Include="Models\Usuarios\UsuarioModelo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Servicio\ServicioApi.cs" />
   </ItemGroup>
@@ -189,9 +193,13 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Autenticacion\Login.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\Proyectos\Index.cshtml" />
+    <Content Include="Views\Proyectos\Crear.cshtml" />
+    <Content Include="Views\Proyectos\Editar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\Proyecto\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
