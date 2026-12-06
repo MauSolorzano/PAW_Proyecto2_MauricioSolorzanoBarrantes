@@ -168,5 +168,27 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
                 mensaje = "El proyecto fue cerrado correctamente."
             });
         }
+
+
+
+        // Obtener los usuarios asignados a un proyecto
+        [HttpGet("{id}/Usuarios")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> ObtenerUsuariosPorProyecto(int id)
+        {
+            // Validar que el ID del proyecto sea válido
+            if (id <= 0)
+                return BadRequest(new { mensaje = "El ID del proyecto no es válido." });
+            // Obtener el proyecto por su ID
+            var proyecto = await _servicioProyectos.ObtenerProyectoPorIdAsync(id);
+            //  Si el proyecto no existe, devolver un error
+            if (proyecto == null)
+                return NotFound(new { mensaje = "El proyecto no existe." });
+            // Obtener los usuarios asignados al proyecto utilizando el servicio de proyectos
+            var usuarios = await _servicioProyectos.ObtenerUsuariosPorProyectoAsync(id);
+            // Devolver la lista de usuarios asignados al proyecto
+            return Ok(usuarios);
+        }
+
     }
 }

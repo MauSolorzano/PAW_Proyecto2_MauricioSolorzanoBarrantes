@@ -1,6 +1,7 @@
 ﻿
 using API_PAW_Proyecto2_MauricioSolorzano.Data;
 using API_PAW_Proyecto2_MauricioSolorzano.DTOs.Proyectos;
+using API_PAW_Proyecto2_MauricioSolorzano.DTOs.ProyectoUsuarios;
 using API_PAW_Proyecto2_MauricioSolorzano.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -204,5 +205,25 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
             // Retornar true indicando que el proyecto se cerró correctamente
             return true;
         }
+
+
+
+        // Obtener los usuarios asignados a un proyecto
+        public async Task<List<ProyectoUsuarioRespuestaDTO>> ObtenerUsuariosPorProyectoAsync(int idProyecto)
+        {
+            // Consultar los usuarios asignados al proyecto y mapearlos a ProyectoUsuarioRespuestaDTO
+            var usuarios = await _context.ProyectoUsuarios
+                .Where(pu => pu.IdProyecto == idProyecto && pu.Usuario!.Activo)
+                .Select(pu => new ProyectoUsuarioRespuestaDTO
+                {
+                    Id = pu.Usuario!.Id,
+                    Nombre = pu.Usuario.Nombre,
+                    Email = pu.Usuario.Email
+                })
+                .ToListAsync();
+            // Retornar la lista de usuarios asignados al proyecto
+            return usuarios;
+        }
+
     }
 }
