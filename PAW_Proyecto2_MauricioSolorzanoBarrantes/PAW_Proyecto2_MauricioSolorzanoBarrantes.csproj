@@ -137,7 +137,12 @@
     <Compile Include="Models\Dashboard\DashboardModelo.cs" />
     <Compile Include="Models\Proyecto\ProyectoFormularioModelo.cs" />
     <Compile Include="Models\Proyecto\ProyectoModelo.cs" />
+    <Compile Include="Models\Tarea\EstadoTareaModelo.cs" />
+    <Compile Include="Models\Tarea\PrioridadModelo.cs" />
+    <Compile Include="Models\Tarea\TareaEditarModelo.cs" />
+    <Compile Include="Models\Tarea\TareaFormularioModelo.cs" />
     <Compile Include="Models\Tarea\TareaModelo.cs" />
+    <Compile Include="Models\Tarea\UsuarioProyectoModelo.cs" />
     <Compile Include="Models\Usuarios\UsuarioModelo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Servicio\ServicioApi.cs" />
@@ -199,6 +204,8 @@
     <Content Include="Views\Proyectos\Crear.cshtml" />
     <Content Include="Views\Proyectos\Editar.cshtml" />
     <Content Include="Views\Tareas\Index.cshtml" />
+    <Content Include="Views\Tareas\Crear.cshtml" />
+    <Content Include="Views\Tareas\Editar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

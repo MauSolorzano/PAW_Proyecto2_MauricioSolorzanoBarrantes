@@ -1,0 +1,99 @@
+﻿
+@model PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Tareas.TareaEditarModelo
+
+@{
+    ViewBag.Title = "Editar tarea";
+}
+
+<main class="container mt-4">
+
+    <h2>Editar tarea</h2>
+    <p class="text-muted">Modifique la información de la tarea seleccionada.</p>
+
+    <hr />
+
+    @using (Html.BeginForm("Editar", "Tareas", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.IdProyecto)
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.NombreProyecto, "Proyecto", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.NombreProyecto, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Titulo, "Título", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Descripcion, "Descripción", new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", rows = "3" })
+            @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdAsignado, "Usuario asignado", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdAsignado,
+                     Model.ListaUsuarios,
+                     "-- Sin asignar --",
+                     new { @class = "form-select" }
+                 )
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdEstado, "Estado", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdEstado,
+                     Model.ListaEstados,
+                     "-- Seleccione un estado --",
+                     new { @class = "form-select" }
+                 )
+            @Html.ValidationMessageFor(m => m.IdEstado, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdPrioridad, "Prioridad", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdPrioridad,
+                     Model.ListaPrioridades,
+                     "-- Seleccione una prioridad --",
+                     new { @class = "form-select" }
+                 )
+            @Html.ValidationMessageFor(m => m.IdPrioridad, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FechaVencimiento, "Fecha de vencimiento", new { @class = "form-label" })
+            @Html.TextBoxFor(
+                     m => m.FechaVencimiento,
+                     "{0:yyyy-MM-dd}",
+                     new { @class = "form-control", type = "date" }
+                 )
+            @Html.ValidationMessageFor(m => m.FechaVencimiento, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+            @Html.ActionLink(
+                     "Cancelar",
+                     "Index",
+                     "Tareas",
+                     null,
+                     new { @class = "btn btn-secondary ms-2" }
+                 )
+        </div>
+    }
+
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

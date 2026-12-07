@@ -29,7 +29,10 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                     Descripcion = t.Descripcion,
                     IdAsignado = t.IdAsignado,
                     Asignado = t.Asignado != null ? t.Asignado.Nombre : null,
+                    IdEstado = t.IdEstado,
                     Estado = t.Estado!.Nombre,
+
+                    IdPrioridad = t.IdPrioridad,
                     Prioridad = t.Prioridad!.Nombre,
                     FechaCreacion = t.FechaCreacion,
                     FechaVencimiento = t.FechaVencimiento
@@ -55,7 +58,10 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                     Descripcion = t.Descripcion,
                     IdAsignado = t.IdAsignado,
                     Asignado = t.Asignado != null ? t.Asignado.Nombre : null,
+                    IdEstado = t.IdEstado,
                     Estado = t.Estado!.Nombre,
+
+                    IdPrioridad = t.IdPrioridad,
                     Prioridad = t.Prioridad!.Nombre,
                     FechaCreacion = t.FechaCreacion,
                     FechaVencimiento = t.FechaVencimiento
@@ -80,7 +86,10 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                     Descripcion = t.Descripcion,
                     IdAsignado = t.IdAsignado,
                     Asignado = t.Asignado != null ? t.Asignado.Nombre : null,
+                    IdEstado = t.IdEstado,
                     Estado = t.Estado!.Nombre,
+
+                    IdPrioridad = t.IdPrioridad,
                     Prioridad = t.Prioridad!.Nombre,
                     FechaCreacion = t.FechaCreacion,
                     FechaVencimiento = t.FechaVencimiento

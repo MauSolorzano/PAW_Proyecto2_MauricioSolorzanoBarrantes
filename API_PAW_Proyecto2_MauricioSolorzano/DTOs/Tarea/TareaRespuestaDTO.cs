@@ -1,4 +1,5 @@
-﻿namespace API_PAW_Proyecto2_MauricioSolorzano.DTOs.Tarea
+﻿
+namespace API_PAW_Proyecto2_MauricioSolorzano.DTOs.Tarea
 {
     public class TareaRespuestaDTO
     {
@@ -16,7 +17,11 @@
 
         public string? Asignado { get; set; }
 
+        public int IdEstado { get; set; }
+
         public string Estado { get; set; } = string.Empty;
+
+        public int IdPrioridad { get; set; }
 
         public string Prioridad { get; set; } = string.Empty;
 
