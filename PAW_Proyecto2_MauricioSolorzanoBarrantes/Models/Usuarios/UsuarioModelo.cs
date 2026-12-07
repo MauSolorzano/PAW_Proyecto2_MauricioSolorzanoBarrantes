@@ -11,6 +11,7 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Usuarios
 
         public string Email { get; set; }
 
+        public int IdRol { get; set; }
         public string Rol { get; set; }
 
         public DateTime FechaRegistro { get; set; }

@@ -31,6 +31,7 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                     Id = u.Id,
                     Nombre = u.Nombre,
                     Email = u.Email,
+                    IdRol = u.IdRol,
                     Rol = u.Rol!.Nombre,
                     FechaRegistro = u.FechaRegistro,
                     Activo = u.Activo
@@ -58,6 +59,7 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                 Id = usuario.Id,
                 Nombre = usuario.Nombre,
                 Email = usuario.Email,
+                IdRol = usuario.IdRol,
                 Rol = usuario.Rol!.Nombre,
                 FechaRegistro = usuario.FechaRegistro,
                 Activo = usuario.Activo
@@ -112,6 +114,7 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                 Id = usuario.Id,
                 Nombre = usuario.Nombre,
                 Email = usuario.Email,
+                IdRol = usuario.IdRol,
                 Rol = rol!.Nombre,
                 FechaRegistro = usuario.FechaRegistro,
                 Activo = usuario.Activo
@@ -146,6 +149,7 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                 Id = usuario.Id,
                 Nombre = usuario.Nombre,
                 Email = usuario.Email,
+                IdRol = usuario.IdRol,
                 Rol = rol!.Nombre,
                 FechaRegistro = usuario.FechaRegistro,
                 Activo = usuario.Activo
