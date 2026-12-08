@@ -1,4 +1,5 @@
-﻿using System.Web;
+﻿using PAW_Proyecto2_MauricioSolorzanoBarrantes.Filtros;
+using System.Web;
 using System.Web.Mvc;
 
 namespace PAW_Proyecto2_MauricioSolorzanoBarrantes
@@ -8,6 +9,8 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes
         public static void RegisterGlobalFilters(GlobalFilterCollection filters)
         {
             filters.Add(new HandleErrorAttribute());
+            filters.Add(new Autorizacion());
+
         }
     }
 }

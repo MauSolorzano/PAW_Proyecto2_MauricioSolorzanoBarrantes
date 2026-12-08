@@ -1,0 +1,115 @@
+﻿
+@model PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Proyectos.ProyectoFormularioModelo
+
+@{
+    ViewBag.Title = "Registrar proyecto";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2>Registrar proyecto</h2>
+        <p class="text-muted">
+            Complete la información para registrar un nuevo proyecto.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @using (Html.BeginForm("Crear", "Proyectos", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Nombre, "Nombre del proyecto", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nombre, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Ingrese el nombre del proyecto"
+                    })
+                    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Descripcion, "Descripción", new { @class = "form-label" })
+                    @Html.TextAreaFor(m => m.Descripcion, new
+                    {
+                        @class = "form-control",
+                        rows = "4",
+                        placeholder = "Describa brevemente el proyecto"
+                    })
+                    @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.FechaInicio, "Fecha de inicio", new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.FechaInicio, "{0:yyyy-MM-dd}", new
+                        {
+                            @class = "form-control",
+                            type = "date"
+                        })
+                        @Html.ValidationMessageFor(m => m.FechaInicio, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.FechaFinEstimada, "Fecha estimada de finalización", new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.FechaFinEstimada, "{0:yyyy-MM-dd}", new
+                        {
+                            @class = "form-control",
+                            type = "date"
+                        })
+                        @Html.ValidationMessageFor(m => m.FechaFinEstimada, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(m => m.IdResponsable, "Responsable del proyecto", new { @class = "form-label" })
+
+                    @Html.DropDownListFor(
+                             m => m.IdResponsable,
+                             Model.ListaUsuarios,
+                             "Seleccione un responsable",
+                             new { @class = "form-select" }
+                         )
+
+                    @Html.ValidationMessageFor(m => m.IdResponsable, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(m => m.IdsUsuariosAsignados, "Integrantes del proyecto", new { @class = "form-label" })
+
+                    @Html.ListBoxFor(
+                        m => m.IdsUsuariosAsignados,
+                        Model.ListaUsuarios,
+                        new
+                        {
+                            @class = "form-select",
+                            size = "6"
+                        }
+                    )
+
+                    <small class="text-muted">
+                        Mantenga presionada la tecla Ctrl para seleccionar varios usuarios.
+                    </small>
+                </div>
+
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Registrar proyecto
+                    </button>
+
+                    <a href="@Url.Action("Index", "Proyectos")" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

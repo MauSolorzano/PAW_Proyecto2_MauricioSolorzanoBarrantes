@@ -18,3 +18,377 @@ select,
 textarea {
     max-width: 280px;
 }
+
+
+/* ==============================
+   ESTILOS GENERALES
+   ============================== */
+
+:root {
+    --color-principal: #1e3a5f;
+    --color-secundario: #294f78;
+    --color-fondo: #f4f6fa;
+    --color-texto: #263445;
+    --color-texto-secundario: #718096;
+    --color-borde: #e5eaf0;
+    --color-blanco: #ffffff;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    min-height: 100vh;
+}
+
+/* ==============================
+   NAVEGACIÓN
+   ============================== */
+
+.navbar {
+    background-color: var(--color-principal);
+    padding: 12px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    color: var(--color-blanco) !important;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    padding: 10px 14px !important;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--color-blanco) !important;
+    }
+
+/* ==============================
+   CONTENIDO PRINCIPAL
+   ============================== */
+
+.body-content {
+    margin-top: 30px;
+    margin-bottom: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+    max-width: 1320px;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--color-texto);
+    font-weight: 600;
+}
+
+h2 {
+    margin-bottom: 22px;
+}
+
+/* ==============================
+   TARJETAS
+   ============================== */
+
+.card {
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(31, 45, 61, 0.04);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* ==============================
+   TABLAS
+   ============================== */
+
+.table {
+    background-color: var(--color-blanco);
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: #f0f3f8;
+        color: #526174;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 14px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 13px 14px;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8faff;
+    }
+
+/* ==============================
+   FORMULARIOS
+   ============================== */
+
+.form-label {
+    color: #435269;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #d8e0e9;
+    border-radius: 7px;
+    padding: 10px 12px;
+    max-width: 100%;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #6c91ba;
+        box-shadow: 0 0 0 3px rgba(41, 79, 120, 0.12);
+    }
+
+/* No limitar el ancho de todos los controles */
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* ==============================
+   BOTONES
+   ============================== */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+    padding: 8px 15px;
+}
+
+.btn-primary {
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+}
+
+    .btn-primary:hover {
+        background-color: var(--color-secundario);
+        border-color: var(--color-secundario);
+    }
+
+/* ==============================
+   MENSAJES
+   ============================== */
+
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 16px;
+}
+
+/* ==============================
+   PIE DE PÁGINA
+   ============================== */
+
+footer {
+    border-top: 1px solid var(--color-borde);
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+    margin-top: 45px;
+    padding: 20px 0;
+}
+
+
+/* DASHBOARD */
+
+.dashboard-card {
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    background-color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(31, 45, 61, 0.09);
+    }
+
+    .dashboard-card .card-body {
+        padding: 22px;
+    }
+
+.indicator-label {
+    color: #718096;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.indicator-number {
+    color: #263445;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.indicator-description {
+    color: #8995a5;
+    font-size: 12px;
+    margin: 18px 0 0;
+}
+
+/* Colores de las tarjetas */
+
+.indicator-blue {
+    border-left: 4px solid #3975b7;
+}
+
+.indicator-green {
+    border-left: 4px solid #27966a;
+}
+
+.indicator-yellow {
+    border-left: 4px solid #e0a52e;
+}
+
+.indicator-gray {
+    border-left: 4px solid #8995a5;
+}
+
+.indicator-red {
+    border-left: 4px solid #d9534f;
+}
+
+
+
+/* TABLAS GENERALES */
+
+.table-container {
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.table-general {
+    color: #263445;
+    margin-bottom: 0;
+}
+
+    .table-general thead th {
+        background-color: #f7f9fc;
+        color: #526174;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 16px;
+        border-bottom: 1px solid #e5eaf0;
+        white-space: nowrap;
+    }
+
+    .table-general tbody td {
+        padding: 16px;
+        font-size: 14px;
+        border-bottom: 1px solid #edf0f4;
+        vertical-align: middle;
+    }
+
+    .table-general tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-general tbody tr:hover {
+        background-color: #f8fafd;
+    }
+
+/* Información principal de cada registro */
+
+.table-name {
+    color: #263445;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.table-description {
+    color: #8995a5;
+    font-size: 12px;
+    max-width: 300px;
+}
+
+/* Estados */
+
+.status-active {
+    background-color: #e6f5ee;
+    color: #27966a;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-closed {
+    background-color: #edf0f3;
+    color: #647184;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-pending {
+    background-color: #fff5dc;
+    color: #b78317;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-progress {
+    background-color: #e8f1fb;
+    color: #3975b7;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-completed {
+    background-color: #e6f5ee;
+    color: #27966a;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-cancelled {
+    background-color: #edf0f3;
+    color: #647184;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.status-overdue {
+    background-color: #fcebea;
+    color: #d9534f;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+/* Mensaje cuando no existen registros */
+
+.table-empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+    .table-empty h5 {
+        color: #263445;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }

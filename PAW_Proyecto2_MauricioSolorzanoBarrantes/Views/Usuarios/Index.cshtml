@@ -1,0 +1,141 @@
+﻿
+@model List<PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Usuarios.UsuarioModelo>
+
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Usuarios registrados</h2>
+            <p class="text-muted mb-0">
+                Consulta y administra los usuarios registrados en el sistema.
+            </p>
+        </div>
+
+        <a href="@Url.Action("Crear", "Usuarios")"
+           class="btn btn-primary">
+            Nuevo usuario
+        </a>
+    </div>
+
+    <!-- Mensajes -->
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Tabla de usuarios -->
+    <div class="card table-container">
+        <div class="card-body p-0">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="table-empty">
+                    <h5>No hay usuarios registrados</h5>
+                    <p class="text-muted mb-0">
+                        Actualmente no hay usuarios disponibles para mostrar.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-general">
+
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo electrónico</th>
+                                <th>Rol</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var usuario in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="table-name">
+                                            @usuario.Nombre
+                                        </div>
+                                    </td>
+
+                                    <td>@usuario.Email</td>
+
+                                    <td>@usuario.Rol</td>
+
+                                    <td>
+                                        @usuario.FechaRegistro.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (usuario.Activo)
+                                        {
+                                            <span class="badge status-active">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge status-closed">
+                                                Inactivo
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a href="@Url.Action("Editar", "Usuarios", new { id = usuario.Id })"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Editar
+                                            </a>
+
+                                            @if (usuario.Activo)
+                                            {
+                                                using (Html.BeginForm(
+                                                    "Desactivar",
+                                                    "Usuarios",
+                                                    new { id = usuario.Id },
+                                                    FormMethod.Post))
+                                                {
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('¿Está seguro de desactivar este usuario?');">
+                                                        Desactivar
+                                                    </button>
+                                                }
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

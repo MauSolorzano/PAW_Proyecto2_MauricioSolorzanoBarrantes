@@ -1,0 +1,135 @@
+﻿
+@model PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Dashboard.DashboardModelo
+
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Dashboard</h2>
+        <p class="text-muted mb-0">
+            Resumen general de proyectos y tareas.
+        </p>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- PROYECTOS -->
+    <section class="mb-5">
+
+        <h4 class="fw-bold mb-3">Proyectos</h4>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-blue h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Total de proyectos</p>
+                        <h2 class="indicator-number">@Model.TotalProyectos</h2>
+                        <p class="indicator-description">Proyectos registrados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-green h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Proyectos activos</p>
+                        <h2 class="indicator-number text-success">@Model.ProyectosActivos</h2>
+                        <p class="indicator-description">Actualmente en ejecución</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-gray h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Proyectos cerrados</p>
+                        <h2 class="indicator-number text-secondary">@Model.ProyectosCerrados</h2>
+                        <p class="indicator-description">Proyectos finalizados</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TAREAS -->
+    <section>
+
+        <h4 class="fw-bold mb-3">Tareas</h4>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-blue h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Total de tareas</p>
+                        <h2 class="indicator-number">@Model.TotalTareas</h2>
+                        <p class="indicator-description">Tareas registradas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-yellow h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Pendientes</p>
+                        <h2 class="indicator-number text-warning">@Model.TareasPendientes</h2>
+                        <p class="indicator-description">Esperando atención</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-blue h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">En progreso</p>
+                        <h2 class="indicator-number text-primary">@Model.TareasEnProgreso</h2>
+                        <p class="indicator-description">Actualmente en desarrollo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-green h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Completadas</p>
+                        <h2 class="indicator-number text-success">@Model.TareasCompletadas</h2>
+                        <p class="indicator-description">Trabajo finalizado</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-gray h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Canceladas</p>
+                        <h2 class="indicator-number text-secondary">@Model.TareasCanceladas</h2>
+                        <p class="indicator-description">Tareas canceladas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card dashboard-card indicator-red h-100">
+                    <div class="card-body">
+                        <p class="indicator-label">Vencidas</p>
+                        <h2 class="indicator-number text-danger">@Model.TareasVencidas</h2>
+                        <p class="indicator-description">Fuera de la fecha límite</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>

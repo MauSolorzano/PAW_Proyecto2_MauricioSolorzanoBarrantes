@@ -1,0 +1,125 @@
+﻿
+@model PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Tareas.TareaFormularioModelo
+
+@{
+    ViewBag.Title = "Crear tarea";
+}
+
+<main class="container mt-4">
+
+    <h2>Crear tarea</h2>
+    <p class="text-muted">Complete la información para registrar una nueva tarea.</p>
+
+    <hr />
+
+    @using (Html.BeginForm("Crear", "Tareas", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdProyecto, "Proyecto", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdProyecto,
+                     Model.ListaProyectos,
+                     "-- Seleccione un proyecto --",
+                     new { @class = "form-select", id = "IdProyecto" }
+                 )
+            @Html.ValidationMessageFor(m => m.IdProyecto, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Titulo, "Título", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", placeholder = "Ingrese el título de la tarea" })
+            @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Descripcion, "Descripción", new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", rows = "3", placeholder = "Descripción de la tarea" })
+            @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdAsignado, "Usuario asignado", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdAsignado,
+                     Model.ListaUsuarios,
+                     "-- Sin asignar --",
+                     new { @class = "form-select", id = "IdAsignado" }
+                 )
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.IdPrioridad, "Prioridad", new { @class = "form-label" })
+            @Html.DropDownListFor(
+                     m => m.IdPrioridad,
+                     Model.ListaPrioridades,
+                     "-- Seleccione una prioridad --",
+                     new { @class = "form-select" }
+                 )
+            @Html.ValidationMessageFor(m => m.IdPrioridad, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FechaVencimiento, "Fecha de vencimiento", new { @class = "form-label" })
+            @Html.TextBoxFor(
+                     m => m.FechaVencimiento,
+                     "{0:yyyy-MM-dd}",
+                     new { @class = "form-control", type = "date" }
+                 )
+            @Html.ValidationMessageFor(m => m.FechaVencimiento, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Guardar tarea</button>
+            @Html.ActionLink("Cancelar", "Index", "Tareas", null, new { @class = "btn btn-secondary ms-2" })
+        </div>
+    }
+
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        // Script para actualizar la lista de usuarios asignados según el proyecto seleccionado
+        $(document).ready(function () {
+            // Manejar el evento de cambio en el dropdown de proyectos
+            $("#IdProyecto").change(function () {
+                // Obtener el ID del proyecto seleccionado
+                var idProyecto = $(this).val();
+                // Limpiar el dropdown de usuarios asignados
+                $("#IdAsignado").empty();
+                $("#IdAsignado").append(
+                    $("<option>").val("").text("-- Sin asignar --")
+                );
+                // Realizar la solicitud AJAX solo si se selecciona un proyecto válido
+                if (idProyecto !== "") {
+                    // Realizar la solicitud AJAX para obtener los usuarios del proyecto seleccionado
+                    $.ajax({
+                        url: '@Url.Action("ObtenerUsuariosPorProyecto", "Tareas")',
+                        type: 'GET',
+                        data: { idProyecto: idProyecto },
+                        // Manejar la respuesta exitosa
+                        success: function (usuarios) {
+                            // Iterar sobre los usuarios y agregarlos al dropdown de usuarios asignados
+                            $.each(usuarios, function (index, usuario) {
+                                $("#IdAsignado").append(
+                                    $("<option>")
+                                        .val(usuario.Id)
+                                        .text(usuario.Nombre)
+                                );
+                            });
+                        },
+                        // Manejar errores en la solicitud AJAX
+                        error: function () {
+                            alert("No fue posible cargar los usuarios del proyecto.");
+                        }
+                    });
+                }
+            });
+
+        });
+    </script>
+}

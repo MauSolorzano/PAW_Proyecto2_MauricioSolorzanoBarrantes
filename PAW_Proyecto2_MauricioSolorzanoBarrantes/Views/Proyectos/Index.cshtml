@@ -1,0 +1,165 @@
+﻿
+@model List<PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Proyectos.ProyectoModelo>
+
+@{
+    ViewBag.Title = "Proyectos";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Proyectos</h2>
+            <p class="text-muted mb-0">
+                Consulta y administra los proyectos registrados en el sistema.
+            </p>
+        </div>
+
+        @if (Session["Rol"] != null &&
+             Session["Rol"].ToString() == "Administrador")
+        {
+            <a href="@Url.Action("Crear", "Proyectos")"
+               class="btn btn-primary">
+                Nuevo proyecto
+            </a>
+        }
+    </div>
+
+    <!-- Mensajes -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <!-- Tabla de proyectos -->
+    <div class="card table-container">
+        <div class="card-body p-0">
+
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="table-empty">
+                    <h5>No hay proyectos registrados</h5>
+                    <p class="text-muted mb-0">
+                        Actualmente no hay proyectos disponibles para mostrar.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-general">
+
+                        <thead>
+                            <tr>
+                                <th>Proyecto</th>
+                                <th>Responsable</th>
+                                <th>Fecha de inicio</th>
+                                <th>Fecha estimada de finalización</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var proyecto in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="table-name">
+                                            @proyecto.Nombre
+                                        </div>
+
+                                        @if (!string.IsNullOrWhiteSpace(proyecto.Descripcion))
+                                        {
+                                            <div class="table-description">
+                                                @proyecto.Descripcion
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @proyecto.Responsable
+                                    </td>
+
+                                    <td>
+                                        @proyecto.FechaInicio.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(proyecto.FechaFinEstimada.HasValue
+                                            ? proyecto.FechaFinEstimada.Value.ToString("dd/MM/yyyy")
+                                            : "Sin definir")
+                                    </td>
+
+                                    <td>
+                                        @if (proyecto.Estado == "Activo")
+                                        {
+                                            <span class="badge status-active">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge status-closed">
+                                                @proyecto.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (Session["Rol"] != null &&
+                                             Session["Rol"].ToString() == "Administrador")
+                                        {
+                                            <div class="d-flex justify-content-center gap-2">
+
+                                                <a href="@Url.Action("Editar", "Proyectos", new { id = proyecto.Id })"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    Editar
+                                                </a>
+
+                                                @if (proyecto.Estado == "Activo")
+                                                {
+                                                    using (Html.BeginForm("Cerrar", "Proyectos",
+                                                        new { id = proyecto.Id }, FormMethod.Post))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+
+                                                        <button type="submit"
+                                                                class="btn btn-sm btn-outline-danger"
+                                                                onclick="return confirm('¿Está seguro de que desea cerrar este proyecto?');">
+                                                            Cerrar
+                                                        </button>
+                                                    }
+                                                }
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">
+                                                Sin acciones disponibles
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

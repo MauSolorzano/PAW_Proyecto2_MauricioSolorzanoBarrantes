@@ -1,0 +1,182 @@
+﻿
+@model List<PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Tareas.TareaModelo>
+
+@{
+    ViewBag.Title = "Tareas";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Tareas</h2>
+            <p class="text-muted mb-0">
+                Consulta y administra las tareas registradas en el sistema.
+            </p>
+        </div>
+
+        @if (true)
+        {
+            <a href="@Url.Action("Crear", "Tareas")"
+               class="btn btn-primary">
+                Nueva tarea
+            </a>
+        }
+    </div>
+
+    <!-- Mensajes -->
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Tabla de tareas -->
+    <div class="card table-container">
+        <div class="card-body p-0">
+
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="table-empty">
+                    <h5>No hay tareas registradas</h5>
+                    <p class="text-muted mb-0">
+                        Actualmente no hay tareas disponibles para mostrar.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-general">
+
+                        <thead>
+                            <tr>
+                                <th>Tarea</th>
+                                <th>Proyecto</th>
+                                <th>Asignado</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Fecha de vencimiento</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var tarea in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="table-name">
+                                            @tarea.Titulo
+                                        </div>
+
+                                        @if (!string.IsNullOrWhiteSpace(tarea.Descripcion))
+                                        {
+                                            <div class="table-description">
+                                                @tarea.Descripcion
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td>@tarea.Proyecto</td>
+
+                                    <td>
+                                        @(string.IsNullOrEmpty(tarea.Asignado)
+                                            ? "Sin asignar"
+                                            : tarea.Asignado)
+                                    </td>
+
+                                    <td>
+                                        @if (tarea.Estado == "Pendiente")
+                                        {
+                                            <span class="badge status-pending">
+                                                Pendiente
+                                            </span>
+                                        }
+                                        else if (tarea.Estado == "En progreso")
+                                        {
+                                            <span class="badge status-progress">
+                                                En progreso
+                                            </span>
+                                        }
+                                        else if (tarea.Estado == "Completada")
+                                        {
+                                            <span class="badge status-completed">
+                                                Completada
+                                            </span>
+                                        }
+                                        else if (tarea.Estado == "Cancelada")
+                                        {
+                                            <span class="badge status-cancelled">
+                                                Cancelada
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge status-closed">
+                                                @tarea.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>@tarea.Prioridad</td>
+
+                                    <td>
+                                        @(tarea.FechaVencimiento.HasValue
+                                            ? tarea.FechaVencimiento.Value.ToString("dd/MM/yyyy")
+                                            : "Sin fecha")
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            @Html.ActionLink(
+                                                     "Editar",
+                                                     "Editar",
+                                                     new { id = tarea.Id },
+                                                     new { @class = "btn btn-sm btn-outline-primary" }
+                                                 )
+
+                                            @if (Session["Rol"]?.ToString() == "Administrador" &&
+                                                 tarea.Estado != "Cancelada" &&
+                                                 tarea.Estado != "Completada")
+                                            {
+                                                using (Html.BeginForm(
+                                                    "Cancelar",
+                                                    "Tareas",
+                                                    new { id = tarea.Id },
+                                                    FormMethod.Post))
+                                                {
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('¿Está seguro de que desea cancelar esta tarea?');">
+                                                        Cancelar
+                                                    </button>
+                                                }
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
