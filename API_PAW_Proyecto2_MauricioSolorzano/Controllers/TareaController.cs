@@ -77,38 +77,50 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
             return Ok(tarea);
         }
 
-        // Crear una tarea
         [HttpPost]
-        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> CrearTarea([FromBody] TareaCrearDTO datos)
         {
-            // Validar que el ID del proyecto sea un número válido
+            // Validar que el proyecto exista y esté activo
             if (!await _servicioTareas.ExisteProyectoActivoAsync(datos.IdProyecto))
             {
-                // Devolver un error indicando que el proyecto no existe o está cerrado
                 return BadRequest(new
                 {
                     mensaje = "El proyecto no existe o está cerrado."
                 });
             }
-            // Validar que el ID del estado sea un número válido
+
+            // Si no es administrador, verificar que pertenezca al proyecto
+            if (!User.IsInRole("Administrador"))
+            {
+                var idUsuarioTexto = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (!int.TryParse(idUsuarioTexto, out int idUsuario))
+                    return Unauthorized();
+
+                var tieneAcceso = await _servicioTareas
+                    .UsuarioTieneAccesoProyectoAsync(datos.IdProyecto, idUsuario);
+
+                if (!tieneAcceso)
+                    return Forbid();
+            }
+
+            // Validar que la prioridad exista
             if (!await _servicioTareas.ExistePrioridadAsync(datos.IdPrioridad))
             {
-                // Devolver un error indicando que la prioridad no existe
                 return BadRequest(new
                 {
                     mensaje = "La prioridad seleccionada no existe."
                 });
             }
-            // Validar que el ID del estado sea un número válido
+
+            // Validar que el usuario asignado pertenezca al proyecto
             if (datos.IdAsignado.HasValue)
             {
-                // Validar que el usuario asignado exista, esté activo y pertenezca al proyecto
                 var usuarioValido = await _servicioTareas.UsuarioPuedeSerAsignadoAsync(
                     datos.IdAsignado.Value,
                     datos.IdProyecto
                 );
-                // Si el usuario asignado no es válido, devolver un error
+
                 if (!usuarioValido)
                 {
                     return BadRequest(new
@@ -117,87 +129,101 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
                     });
                 }
             }
-            // Validar que la fecha de vencimiento no sea anterior a la fecha actual
+
+            // Validar fecha de vencimiento
             if (datos.FechaVencimiento.HasValue &&
                 datos.FechaVencimiento.Value.Date < DateTime.Now.Date)
             {
-                //  Devolver un error indicando que la fecha de vencimiento no puede ser anterior a la fecha actual
                 return BadRequest(new
                 {
                     mensaje = "La fecha de vencimiento no puede ser anterior a la fecha actual."
                 });
             }
-            // Crear la tarea utilizando el servicio de tareas
+
+            // Crear la tarea
             var tarea = await _servicioTareas.CrearTareaAsync(datos);
-            // Devolver la tarea creada con un código de estado 201 (Created)
+
             return StatusCode(201, tarea);
         }
 
-        // Actualizar una tarea
         [HttpPut("{id}")]
-        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> ActualizarTarea(
-            int id,
-            [FromBody] TareaActualizarDTO datos)
+    int id,
+    [FromBody] TareaActualizarDTO datos)
         {
-            // Validar que el ID de la tarea sea un número válido
+            // Validar ID
             if (id <= 0)
                 return BadRequest(new { mensaje = "El ID de la tarea no es válido." });
-            // Validar que el ID del estado sea un número válido
+
+            // Consultar la tarea
+            var tareaActual = await _servicioTareas.ObtenerTareaPorIdAsync(id);
+
+            if (tareaActual == null)
+                return NotFound(new { mensaje = "La tarea no existe." });
+
+            // Si no es administrador, verificar que pertenezca al proyecto
+            if (!User.IsInRole("Administrador"))
+            {
+                var idUsuarioTexto = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (!int.TryParse(idUsuarioTexto, out int idUsuario))
+                    return Unauthorized();
+
+                var tieneAcceso = await _servicioTareas
+                    .UsuarioTieneAccesoProyectoAsync(tareaActual.IdProyecto, idUsuario);
+
+                if (!tieneAcceso)
+                    return Forbid();
+            }
+
+            // Validar estado
             if (!await _servicioTareas.ExisteEstadoTareaAsync(datos.IdEstado))
             {
-                // Devolver un error indicando que el estado no existe o no corresponde a una tarea
                 return BadRequest(new
                 {
                     mensaje = "El estado seleccionado no existe o no corresponde a una tarea."
                 });
             }
-            // Validar que el ID de la prioridad sea un número válido
+
+            // Validar prioridad
             if (!await _servicioTareas.ExistePrioridadAsync(datos.IdPrioridad))
             {
-                // Devolver un error indicando que la prioridad no existe
                 return BadRequest(new
                 {
                     mensaje = "La prioridad seleccionada no existe."
                 });
             }
 
-            // Consultar la tarea para conocer su proyecto
-            var tareaActual = await _servicioTareas.ObtenerTareaPorIdAsync(id);
-            // Si la tarea no existe, devolver un error
-            if (tareaActual == null)
-                return NotFound(new { mensaje = "La tarea no existe." });
-            // Validar que el usuario asignado exista, esté activo y pertenezca al proyecto
+            // Validar usuario asignado
             if (datos.IdAsignado.HasValue)
             {
-                // Validar que el usuario asignado exista, esté activo y pertenezca al proyecto
                 var usuarioValido = await _servicioTareas.UsuarioPuedeSerAsignadoAsync(
                     datos.IdAsignado.Value,
                     tareaActual.IdProyecto
                 );
-                // Si el usuario asignado no es válido, devolver un error
+
                 if (!usuarioValido)
                 {
-                    // Devolver un error indicando que el usuario asignado no existe, está inactivo o no pertenece al proyecto
                     return BadRequest(new
                     {
                         mensaje = "El usuario asignado no existe, está inactivo o no pertenece al proyecto."
                     });
                 }
             }
-            // Validar que la fecha de vencimiento no sea anterior a la fecha actual
+
+            // Validar fecha de vencimiento
             if (datos.FechaVencimiento.HasValue &&
                 datos.FechaVencimiento.Value.Date < DateTime.Now.Date)
             {
-                // Devolver un error indicando que la fecha de vencimiento no puede ser anterior a la fecha actual
                 return BadRequest(new
                 {
                     mensaje = "La fecha de vencimiento no puede ser anterior a la fecha actual."
                 });
             }
-            // Actualizar la tarea utilizando el servicio de tareas
+
+            // Actualizar tarea
             var tarea = await _servicioTareas.ActualizarTareaAsync(id, datos);
-            // Si la tarea no existe, devolver un error
+
             return Ok(tarea);
         }
 

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+
 namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Proyectos
 {
     public class ProyectoFormularioModelo
@@ -25,7 +26,10 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Proyectos
         [Range(1, int.MaxValue, ErrorMessage = "Seleccione un responsable válido.")]
         public int IdResponsable { get; set; }
 
+        // Usuarios que se asignarán al proyecto
+        public List<int> IdsUsuariosAsignados { get; set; } = new List<int>();
 
+        // Usuarios disponibles para seleccionar
         public List<UsuarioModelo> UsuariosDisponibles { get; set; }
 
         public IEnumerable<SelectListItem> ListaUsuarios

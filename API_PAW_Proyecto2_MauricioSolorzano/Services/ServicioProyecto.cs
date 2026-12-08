@@ -100,6 +100,19 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                 u.Id == idResponsable && u.Activo);
         }
 
+
+        // Verificar que todos los usuarios seleccionados existan y estén activos
+        public async Task<bool> UsuariosAsignadosExistenAsync(List<int> idsUsuarios)
+        {
+            var idsUnicos = idsUsuarios.Distinct().ToList();
+
+            var cantidadUsuarios = await _context.Usuarios
+                .CountAsync(u => idsUnicos.Contains(u.Id) && u.Activo);
+
+            return cantidadUsuarios == idsUnicos.Count;
+        }
+
+
         // Verificar si un usuario tiene acceso a un proyecto
         public async Task<bool> UsuarioTieneAccesoAsync(int idProyecto, int idUsuario)
         {
@@ -112,11 +125,12 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
         // Crear un proyecto
         public async Task<ProyectoRespuestaDTO> CrearProyectoAsync(ProyectoCrearDTO datos)
         {
-            // Obtener el estado "Activo" para asignarlo al nuevo proyecto
+            // Obtener el estado "Activo" para el nuevo proyecto
             var estado = await _context.Estados.FirstAsync(e =>
                 e.Nombre == "Activo" &&
                 e.EntidadAplicacion == "Proyecto");
-            // Crear una nueva instancia de Proyecto con los datos proporcionados
+
+            // Crear el proyecto
             var proyecto = new Proyecto
             {
                 Nombre = datos.Nombre,
@@ -127,64 +141,99 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Services
                 IdResponsable = datos.IdResponsable,
                 FechaCreacion = DateTime.Now
             };
-            // Agregar el proyecto a la base de datos
+
+            // Agregar el proyecto
             _context.Proyectos.Add(proyecto);
-            //  Guardar los cambios en la base de datos
             await _context.SaveChangesAsync();
 
-            // Asignar automáticamente al responsable
-            var asignacion = new ProyectoUsuario
+            // Combinar el responsable con los usuarios seleccionados
+            // Distinct evita asignaciones duplicadas
+            var idsUsuarios = datos.IdsUsuariosAsignados
+                .Append(datos.IdResponsable)
+                .Distinct()
+                .ToList();
+
+            // Crear las asignaciones de usuarios al proyecto
+            var asignaciones = idsUsuarios.Select(idUsuario => new ProyectoUsuario
             {
                 IdProyecto = proyecto.Id,
-                IdUsuario = datos.IdResponsable,
+                IdUsuario = idUsuario,
                 FechaAsignacion = DateTime.Now
-            };
-            // Agregar la asignación a la base de datos
-            _context.ProyectoUsuarios.Add(asignacion);
-            // Guardar los cambios en la base de datos
+            }).ToList();
+
+            // Guardar todas las asignaciones
+            _context.ProyectoUsuarios.AddRange(asignaciones);
             await _context.SaveChangesAsync();
-            // Retornar el proyecto creado o lanzar una excepción si no se pudo recuperar
+
+            // Retornar el proyecto creado
             return await ObtenerProyectoPorIdAsync(proyecto.Id)
-                ?? throw new InvalidOperationException("No se pudo recuperar el proyecto creado.");
+                ?? throw new InvalidOperationException(
+                    "No se pudo recuperar el proyecto creado.");
         }
 
         // Actualizar un proyecto
-        public async Task<ProyectoRespuestaDTO?> ActualizarProyectoAsync(int id, ProyectoActualizarDTO datos)
+
+        // Actualizar un proyecto
+        public async Task<ProyectoRespuestaDTO?> ActualizarProyectoAsync(
+            int id,
+            ProyectoActualizarDTO datos)
         {
-            // Buscar el proyecto por su ID
+            // Buscar el proyecto
             var proyecto = await _context.Proyectos.FindAsync(id);
-            // Si no se encuentra el proyecto, retornar null
+
             if (proyecto == null)
                 return null;
-            // Actualizar los campos del proyecto con los datos proporcionados
+
+            // Actualizar los datos del proyecto
             proyecto.Nombre = datos.Nombre;
             proyecto.Descripcion = datos.Descripcion;
             proyecto.FechaInicio = datos.FechaInicio;
             proyecto.FechaFinEstimada = datos.FechaFinEstimada;
             proyecto.IdResponsable = datos.IdResponsable;
-            // Guardar los cambios en la base de datos
-            await _context.SaveChangesAsync();
 
-            // Asegurar que el nuevo responsable esté asignado al proyecto
-            var asignacionExiste = await UsuarioTieneAccesoAsync(id, datos.IdResponsable);
-            // Si el responsable no está asignado, crear una nueva asignación
-            if (!asignacionExiste)
-            {
-                // Crear una nueva instancia de ProyectoUsuario para asignar al responsable
-                var asignacion = new ProyectoUsuario
+            // Combinar el responsable con los usuarios seleccionados
+            var idsUsuarios = datos.IdsUsuariosAsignados
+                .Append(datos.IdResponsable)
+                .Distinct()
+                .ToList();
+
+            // Consultar las asignaciones actuales
+            var asignacionesActuales = await _context.ProyectoUsuarios
+                .Where(pu => pu.IdProyecto == id)
+                .ToListAsync();
+
+            // Eliminar los usuarios que ya no fueron seleccionados
+            var asignacionesEliminar = asignacionesActuales
+                .Where(pu => !idsUsuarios.Contains(pu.IdUsuario))
+                .ToList();
+
+            _context.ProyectoUsuarios.RemoveRange(asignacionesEliminar);
+
+            // Agregar los usuarios nuevos que todavía no están asignados
+            var idsActuales = asignacionesActuales
+                .Select(pu => pu.IdUsuario)
+                .ToList();
+
+            // Crear nuevas asignaciones para los usuarios que no están actualmente asignados
+            var asignacionesAgregar = idsUsuarios
+                .Where(idUsuario => !idsActuales.Contains(idUsuario))
+                .Select(idUsuario => new ProyectoUsuario
                 {
                     IdProyecto = id,
-                    IdUsuario = datos.IdResponsable,
+                    IdUsuario = idUsuario,
                     FechaAsignacion = DateTime.Now
-                };
-                // Agregar la asignación a la base de datos
-                _context.ProyectoUsuarios.Add(asignacion);
-                // Guardar los cambios en la base de datos
-                await _context.SaveChangesAsync();
-            }
-            // Retornar el proyecto actualizado o lanzar una excepción si no se pudo recuperar
+                })
+                .ToList();
+            // Agregar las nuevas asignaciones al contexto
+            _context.ProyectoUsuarios.AddRange(asignacionesAgregar);
+
+            // Guardar todos los cambios
+            await _context.SaveChangesAsync();
+
+            // Retornar el proyecto actualizado
             return await ObtenerProyectoPorIdAsync(id);
         }
+
 
         // Cerrar un proyecto
         public async Task<bool> CerrarProyectoAsync(int id)

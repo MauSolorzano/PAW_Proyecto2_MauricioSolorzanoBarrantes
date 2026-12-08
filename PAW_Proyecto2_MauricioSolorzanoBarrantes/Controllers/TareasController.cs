@@ -47,7 +47,6 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
 
 
         [HttpGet]
-        [Filtros.Autorizacion("Administrador")]
         public async Task<ActionResult> Crear()
         {
             // Crear un nuevo modelo de formulario de tarea
@@ -95,7 +94,6 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
 
 
         [HttpGet]
-        [Filtros.Autorizacion("Administrador")]
         public async Task<JsonResult> ObtenerUsuariosPorProyecto(int idProyecto)
         {
             // Obtener el token de la sesión y llamar al servicio para obtener los usuarios del proyecto especificado
@@ -122,7 +120,6 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Filtros.Autorizacion("Administrador")]
         public async Task<ActionResult> Crear(TareaFormularioModelo modelo)
         {
             // Validar el modelo recibido desde el formulario
@@ -248,7 +245,6 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
         }
         // Acción para mostrar el formulario de edición de una tarea específica
         [HttpGet]
-        [Filtros.Autorizacion("Administrador")]
         public async Task<ActionResult> Editar(int id)
         {
             try
@@ -325,7 +321,6 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Filtros.Autorizacion("Administrador")]
         public async Task<ActionResult> Editar(int id, TareaEditarModelo modelo)
         {
             //Verificar si el id de la tarea coincide con el id del modelo recibido desde el formulario

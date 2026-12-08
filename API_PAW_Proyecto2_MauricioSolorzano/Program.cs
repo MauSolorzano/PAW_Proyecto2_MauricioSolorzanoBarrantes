@@ -1,11 +1,13 @@
 
 using API_PAW_Proyecto2_MauricioSolorzano.Data;
+using API_PAW_Proyecto2_MauricioSolorzano.Models;
 using API_PAW_Proyecto2_MauricioSolorzano.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -90,5 +92,6 @@ using (var scope = app.Services.CreateScope())
         configuration
     );
 }
+
 
 app.Run();

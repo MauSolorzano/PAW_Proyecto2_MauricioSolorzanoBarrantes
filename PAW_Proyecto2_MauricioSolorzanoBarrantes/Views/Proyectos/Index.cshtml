@@ -7,11 +7,12 @@
 
 <div class="container-fluid py-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
-            <h2>Proyectos</h2>
+            <h2 class="fw-bold mb-1">Proyectos</h2>
             <p class="text-muted mb-0">
-                Consulta los proyectos registrados en el sistema.
+                Consulta y administra los proyectos registrados en el sistema.
             </p>
         </div>
 
@@ -25,6 +26,7 @@
         }
     </div>
 
+    <!-- Mensajes -->
     @if (TempData["Error"] != null)
     {
         <div class="alert alert-danger">
@@ -39,28 +41,32 @@
         </div>
     }
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <!-- Tabla de proyectos -->
+    <div class="card table-container">
+        <div class="card-body p-0">
 
             @if (Model == null || Model.Count == 0)
             {
-                <div class="alert alert-info mb-0">
-                    No hay proyectos registrados para mostrar.
+                <div class="table-empty">
+                    <h5>No hay proyectos registrados</h5>
+                    <p class="text-muted mb-0">
+                        Actualmente no hay proyectos disponibles para mostrar.
+                    </p>
                 </div>
             }
             else
             {
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle">
+                    <table class="table table-hover align-middle table-general">
 
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th>Nombre</th>
+                                <th>Proyecto</th>
                                 <th>Responsable</th>
                                 <th>Fecha de inicio</th>
                                 <th>Fecha estimada de finalización</th>
                                 <th>Estado</th>
-                                <th>Acciones</th>
+                                <th class="text-center">Acciones</th>
                             </tr>
                         </thead>
 
@@ -69,17 +75,21 @@
                             {
                                 <tr>
                                     <td>
-                                        <strong>@proyecto.Nombre</strong>
+                                        <div class="table-name">
+                                            @proyecto.Nombre
+                                        </div>
+
                                         @if (!string.IsNullOrWhiteSpace(proyecto.Descripcion))
                                         {
-                                            <br />
-                                            <small class="text-muted">
+                                            <div class="table-description">
                                                 @proyecto.Descripcion
-                                            </small>
+                                            </div>
                                         }
                                     </td>
 
-                                    <td>@proyecto.Responsable</td>
+                                    <td>
+                                        @proyecto.Responsable
+                                    </td>
 
                                     <td>
                                         @proyecto.FechaInicio.ToString("dd/MM/yyyy")
@@ -94,28 +104,26 @@
                                     <td>
                                         @if (proyecto.Estado == "Activo")
                                         {
-                                            <span class="badge bg-success">
+                                            <span class="badge status-active">
                                                 Activo
                                             </span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-secondary">
+                                            <span class="badge status-closed">
                                                 @proyecto.Estado
                                             </span>
                                         }
                                     </td>
 
-
-
                                     <td>
                                         @if (Session["Rol"] != null &&
                                              Session["Rol"].ToString() == "Administrador")
                                         {
-                                            <div class="d-flex gap-2">
+                                            <div class="d-flex justify-content-center gap-2">
 
                                                 <a href="@Url.Action("Editar", "Proyectos", new { id = proyecto.Id })"
-                                                   class="btn btn-sm btn-warning">
+                                                   class="btn btn-sm btn-outline-primary">
                                                     Editar
                                                 </a>
 
@@ -127,7 +135,7 @@
                                                         @Html.AntiForgeryToken()
 
                                                         <button type="submit"
-                                                                class="btn btn-sm btn-danger"
+                                                                class="btn btn-sm btn-outline-danger"
                                                                 onclick="return confirm('¿Está seguro de que desea cerrar este proyecto?');">
                                                             Cerrar
                                                         </button>
@@ -138,11 +146,11 @@
                                         }
                                         else
                                         {
-                                            <span class="text-muted">Sin acciones disponibles</span>
+                                            <span class="text-muted small">
+                                                Sin acciones disponibles
+                                            </span>
                                         }
                                     </td>
-
-
                                 </tr>
                             }
                         </tbody>

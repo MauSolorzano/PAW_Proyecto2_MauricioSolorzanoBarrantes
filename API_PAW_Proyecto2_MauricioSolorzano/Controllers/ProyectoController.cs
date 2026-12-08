@@ -105,6 +105,15 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
                     mensaje = "El responsable seleccionado no existe o está inactivo."
                 });
             }
+            // Validar que todos los usuarios asignados existan y estén activos
+            if (!await _servicioProyectos.UsuariosAsignadosExistenAsync(
+                datos.IdsUsuariosAsignados))
+            {
+                return BadRequest(new
+                {
+                    mensaje = "Uno o varios usuarios seleccionados no existen o están inactivos."
+                });
+            }
             // Crear el proyecto utilizando el servicio de proyectos
             var proyecto = await _servicioProyectos.CrearProyectoAsync(datos);
             // Devolver el proyecto creado con un código de estado 201 (Created)
@@ -139,6 +148,17 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
                     mensaje = "El responsable seleccionado no existe o está inactivo."
                 });
             }
+
+            // Validar que todos los usuarios asignados existan y estén activos
+            if (!await _servicioProyectos.UsuariosAsignadosExistenAsync(
+                datos.IdsUsuariosAsignados))
+            {
+                return BadRequest(new
+                {
+                    mensaje = "Uno o varios usuarios seleccionados no existen o están inactivos."
+                });
+            }
+
             // Actualizar el proyecto utilizando el servicio de proyectos
             var proyecto = await _servicioProyectos
                 .ActualizarProyectoAsync(id, datos);
@@ -173,7 +193,6 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.Controllers
 
         // Obtener los usuarios asignados a un proyecto
         [HttpGet("{id}/Usuarios")]
-        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> ObtenerUsuariosPorProyecto(int id)
         {
             // Validar que el ID del proyecto sea válido

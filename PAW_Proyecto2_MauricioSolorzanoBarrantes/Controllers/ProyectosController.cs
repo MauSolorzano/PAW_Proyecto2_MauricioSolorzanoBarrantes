@@ -4,6 +4,7 @@ using PAW_Proyecto2_MauricioSolorzanoBarrantes.Models.Usuarios;
 using PAW_Proyecto2_MauricioSolorzanoBarrantes.Servicio;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 
@@ -103,30 +104,40 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
             // Validar el modelo recibido desde el formulario
             if (!ModelState.IsValid)
             {
-                // Si el modelo no es válido, cargar los usuarios disponibles y devolver la vista con el modelo
                 await CargarUsuarios(modelo);
-                // Devolver la vista con el modelo para que el usuario pueda corregir los errores
                 return View(modelo);
             }
-            // Try catch para manejar errores al registrar el proyecto
+
             try
             {
                 // Obtener el token de la sesión
                 string token = Session["Token"] as string;
-                // Llamar al servicio API para registrar el proyecto
+
+                // Preparar los datos que recibirá la API
+                var datos = new
+                {
+                    Nombre = modelo.Nombre,
+                    Descripcion = modelo.Descripcion,
+                    FechaInicio = modelo.FechaInicio,
+                    FechaFinEstimada = modelo.FechaFinEstimada,
+                    IdResponsable = modelo.IdResponsable,
+                    IdsUsuariosAsignados = modelo.IdsUsuariosAsignados
+                };
+
+                // Enviar los datos a la API
                 var respuesta = await servicioApi.RegistrarAsync<ProyectoModelo>(
                     "api/Proyectos",
-                    modelo,
+                    datos,
                     token
                 );
-                // Si el registro fue exitoso, mostrar un mensaje de éxito y redirigir a la acción Index
+
+                // Mostrar mensaje de éxito
                 TempData["Mensaje"] = "El proyecto fue registrado correctamente.";
-                // Redirigir a la acción Index para mostrar la lista de proyectos
+
                 return RedirectToAction("Index");
             }
             catch (Exception)
             {
-                // Si ocurre un error al registrar el proyecto, mostrar un mensaje de error y devolver la vista con el modelo
                 ModelState.AddModelError("", "No se pudo registrar el proyecto. Verifique los datos ingresados.");
 
                 await CargarUsuarios(modelo);
@@ -136,42 +147,54 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
         }
 
 
+
+
         // GET: Proyectos/Editar/
         [HttpGet]
         [Filtros.Autorizacion("Administrador")]
         public async Task<ActionResult> Editar(int id)
         {
-            // Try catch para manejar errores al consultar el proyecto seleccionado
             try
             {
                 // Obtener el token de la sesión
                 string token = Session["Token"] as string;
-                // Llamar al servicio API para obtener el proyecto seleccionado por su id
+
+                // Obtener el proyecto seleccionado
                 var proyecto = await servicioApi.ObtenerAsync<ProyectoModelo>(
                     "api/Proyectos/" + id, token);
-                // Si el proyecto no existe, devolver un error 404
+
                 if (proyecto == null)
                 {
                     return HttpNotFound();
                 }
-                // Crear un modelo para el formulario de edición de proyectos con los datos del proyecto obtenido
+
+                // Crear el modelo con los datos actuales del proyecto
                 var modelo = new ProyectoFormularioModelo
                 {
-                    // Asignar los datos del proyecto al modelo
                     Nombre = proyecto.Nombre,
                     Descripcion = proyecto.Descripcion,
                     FechaInicio = proyecto.FechaInicio,
                     FechaFinEstimada = proyecto.FechaFinEstimada,
                     IdResponsable = proyecto.IdResponsable
                 };
-                // Cargar los usuarios disponibles para el formulario de edición
+
+                // Cargar los usuarios disponibles
                 await CargarUsuarios(modelo);
-                // Devolver la vista con el modelo para que el usuario pueda editar los datos del proyecto
+
+                // Obtener los usuarios que ya están asignados al proyecto
+                var usuariosAsignados =
+                    await servicioApi.ObtenerAsync<List<UsuarioModelo>>(
+                        "api/Proyectos/" + id + "/Usuarios", token);
+
+                // Marcar los integrantes actuales como seleccionados
+                modelo.IdsUsuariosAsignados = usuariosAsignados?
+                    .Select(u => u.Id)
+                    .ToList() ?? new List<int>();
+
                 return View(modelo);
             }
             catch (Exception)
             {
-                // Si ocurre un error al consultar el proyecto seleccionado, mostrar un mensaje de error y redirigir a la acción Index
                 TempData["Error"] = "No se pudo consultar el proyecto seleccionado.";
 
                 return RedirectToAction("Index");
@@ -190,21 +213,34 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
             // Validar el modelo recibido desde el formulario
             if (!ModelState.IsValid)
             {
+                // Cargar los usuarios disponibles para el formulario
                 await CargarUsuarios(modelo);
                 return View(modelo);
             }
-            // Try catch para manejar errores al actualizar el proyecto
+
             try
             {
                 // Obtener el token de la sesión
                 string token = Session["Token"] as string;
-                // Llamar al servicio API para actualizar el proyecto con los datos del modelo recibido
+
+                // Preparar los datos que recibirá la API
+                var datos = new
+                {
+                    Nombre = modelo.Nombre,
+                    Descripcion = modelo.Descripcion,
+                    FechaInicio = modelo.FechaInicio,
+                    FechaFinEstimada = modelo.FechaFinEstimada,
+                    IdResponsable = modelo.IdResponsable,
+                    IdsUsuariosAsignados = modelo.IdsUsuariosAsignados
+                };
+
+                // Enviar los datos a la API para actualizar el proyecto
                 var respuesta = await servicioApi.ActualizarAsync<ProyectoModelo>(
                     "api/Proyectos/" + id,
-                    modelo,
+                    datos,
                     token
                 );
-                //  Si la actualización fue exitosa, mostrar un mensaje de éxito y redirigir a la acción Index
+                // Mostrar mensaje de éxito
                 TempData["Mensaje"] = "El proyecto fue actualizado correctamente.";
                 // Redirigir a la acción Index para mostrar la lista de proyectos
                 return RedirectToAction("Index");
@@ -213,9 +249,9 @@ namespace PAW_Proyecto2_MauricioSolorzanoBarrantes.Controllers
             {
                 // Si ocurre un error al actualizar el proyecto, mostrar un mensaje de error y devolver la vista con el modelo
                 ModelState.AddModelError("", "No se pudo actualizar el proyecto. Verifique los datos ingresados.");
-
+                // Cargar los usuarios disponibles para el formulario
                 await CargarUsuarios(modelo);
-
+                // Devolver la vista con el modelo para que el usuario pueda corregir los errores
                 return View(modelo);
             }
         }

@@ -18,5 +18,7 @@ namespace API_PAW_Proyecto2_MauricioSolorzano.DTOs.Proyectos
         [Required]
         [Range(1, int.MaxValue)]
         public int IdResponsable { get; set; }
+        public List<int> IdsUsuariosAsignados { get; set; } = new();
+
     }
 }
